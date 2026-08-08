@@ -1,0 +1,29 @@
+
+{
+  "about": {
+    "hero": {
+      "url": "https://picsum.photos/seed/sec-hero/1200/600",
+      "width": 1200,
+      "height": 600,
+      "hint": "secure facility"
+    },
+    "founder": {
+      "url": "/founder.jpg",
+      "width": 800,
+      "height": 1000,
+      "hint": "Sidde karthik Yadav Founder of BetelSec"
+    },
+    "team": {
+      "url": "https://picsum.photos/seed/sec-team/800/600",
+      "width": 800,
+      "height": 600,
+      "hint": "tech team"
+    },
+    "lab": {
+      "url": "https://picsum.photos/seed/sec-lab/800/600",
+      "width": 800,
+      "height": 600,
+      "hint": "cryptography lab"
+    }
+  }
+}
