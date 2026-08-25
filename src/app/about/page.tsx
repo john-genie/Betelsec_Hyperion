@@ -26,7 +26,7 @@ export default function AboutPage() {
       "foundingDate": "2024",
       "founder": { "@type": "Person", "name": "Sidde Karthik Yadav" }
     },
-    "description": "CEO and visionary architect of the CRONOS PSA Engine at BetelSec. Dedicated three years to mastering F* (F-Star) proof-oriented programming to pioneer formally-verified, quantum-safe defense systems for sovereign critical infrastructure.",
+    "description": "CEO and visionary architect of the Formally verified Hybrid post-quantum sidecar proxy at BetelSec. Dedicated three years to mastering F* (F-Star) proof-oriented programming to pioneer formally-verified, quantum-safe defense systems for sovereign critical infrastructure.",
     "image": "https://betelsec.com/founder.jpg",
     "url": "https://betelsec.com/about",
     "knowsAbout": [
@@ -48,7 +48,7 @@ export default function AboutPage() {
     "name": "BetelSec",
     "url": "https://betelsec.com",
     "logo": "https://betelsec.com/logo.png",
-    "description": "High-fidelity cybersecurity platform pioneering formally-verified, quantum-safe security for critical infrastructure through the CRONOS PSA Engine.",
+    "description": "High-fidelity cybersecurity platform pioneering formally-verified, quantum-safe security for critical infrastructure through the Formally verified Hybrid post-quantum sidecar proxy.",
     "founder": {
       "@type": "Person",
       "name": "Sidde Karthik Yadav",
@@ -90,7 +90,7 @@ export default function AboutPage() {
           
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground font-light leading-relaxed mb-12">
             BetelSec is a high-fidelity cybersecurity platform pioneering formally-verified, 
-            quantum-safe security for critical infrastructure through the CRONOS PSA Engine.
+            quantum-safe security for critical infrastructure through the Formally verified Hybrid post-quantum sidecar proxy.
           </p>
         </div>
       </section>
@@ -129,7 +129,7 @@ export default function AboutPage() {
                 <Microscope className="h-4 w-4" /> Strategic Research
               </div>
               
-              <h2 className="text-3xl font-bold tracking-tighter md:text-5xl">The Visionary <br /> Behind CRONOS</h2>
+              <h2 className="text-3xl font-bold tracking-tighter md:text-5xl">The Visionary <br /> Behind Project Ouroboros</h2>
               
               <div className="space-y-6 text-muted-foreground leading-relaxed font-light text-lg">
                 <p>
@@ -139,7 +139,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Focusing specifically on <strong>F* (F-Star)</strong>, he architected the foundations of what would 
-                  become the <strong>CRONOS PSA Engine</strong>. His vision shifted the security paradigm 
+                  become the <strong>Formally verified Hybrid post-quantum sidecar proxy</strong>. His vision shifted the security paradigm 
                   from reactive patching to <strong>mathematical certainty</strong>, proving protocols correct before a single line of production code is deployed.
                 </p>
                 <p>
@@ -161,7 +161,7 @@ export default function AboutPage() {
                     <Shield className="h-8 w-8 text-primary/20 shrink-0" />
                     <div>
                       <p className="text-[10px] font-mono text-primary/60 uppercase">Legacy</p>
-                      <p className="text-sm font-bold">CRONOS Middleware</p>
+                      <p className="text-sm font-bold">Project Ouroboros Middleware</p>
                     </div>
                  </div>
               </div>
@@ -176,7 +176,7 @@ export default function AboutPage() {
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold tracking-tighter uppercase font-mono mb-4">Foundation of Truth</h2>
             <p className="text-muted-foreground font-light max-w-2xl mx-auto">
-              Built on the rigorous research of our CEO, CRONOS utilizes a 5-layer pipeline proven to ensure absolute data integrity.
+              Built on the rigorous research of our CEO, Project Ouroboros utilizes a 5-layer pipeline proven to ensure absolute data integrity.
             </p>
           </div>
           

@@ -220,7 +220,7 @@ const blogPosts = [
   },
   {
     slug: 'project-q-guardian-origins',
-    title: 'Project Q-Guardian: The Research Origins of the PSA Engine',
+    title: 'Project Q-Guardian: The Research Origins of the Formally verified Hybrid post-quantum sidecar proxy',
     classification: 'BETELSEC INTEL',
     content: `<p>A declassified look at the early mathematical research at BetelSec that prioritized formal verification over traditional heuristic security.</p>`,
     sources: [{ name: 'BetelSec Archives', url: 'https://betelsec.com' }],

@@ -16,7 +16,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { InteractiveCard } from '@/components/interactive-card';
 
-export default function CronosPage() {
+export default function ProjectOuroborosPage() {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -50,7 +50,7 @@ export default function CronosPage() {
           </motion.div>
           
           <h1 className="text-5xl font-bold tracking-tighter md:text-8xl mb-8">
-            CRONOS <br /> <span className="text-primary/40">PSA Engine</span>
+            Project Ouroboros <br /> <span className="text-primary/40">Formally verified Hybrid post-quantum sidecar proxy</span>
           </h1>
           
           <p className="mx-auto max-w-2xl text-xl text-muted-foreground font-light leading-relaxed mb-12">
@@ -79,7 +79,7 @@ export default function CronosPage() {
               </div>
               <h2 className="text-3xl font-bold tracking-tighter md:text-5xl">Hybrid Handshakes <br /> (X25519 + ML-KEM)</h2>
               <p className="text-lg text-muted-foreground font-light leading-relaxed">
-                CRONOS implements a dual-layer cryptographic defense. By combining 
+                Project Ouroboros implements a dual-layer cryptographic defense. By combining 
                 the classical performance of X25519 with the post-quantum security 
                 of ML-KEM (Kyber), we ensure data remains secure today and 
                 indecipherable in the quantum future.
@@ -118,7 +118,7 @@ export default function CronosPage() {
       <section className="py-24 relative z-10">
         <div className="container px-4">
           <div className="text-center mb-20">
-            <h2 className="text-3xl font-bold tracking-tighter uppercase font-mono mb-4">The PSA Pipeline</h2>
+            <h2 className="text-3xl font-bold tracking-tighter uppercase font-mono mb-4">The Ouroboros Pipeline</h2>
             <p className="text-muted-foreground font-light max-w-2xl mx-auto">
               Our 5-layer strategic architecture provides mathematically-proven protection 
               across the entire data lifecycle.
@@ -185,7 +185,7 @@ export default function CronosPage() {
             <div className="absolute inset-0 hero-grid-background opacity-10" />
             <h2 className="text-3xl font-bold tracking-tighter mb-6 relative z-10">Integrate Digital Sovereignty</h2>
             <p className="text-lg text-muted-foreground font-light mb-10 relative z-10">
-              The CRONOS PSA Engine is designed for rapid deployment into existing defense and financial 
+              The Project Ouroboros Formally verified Hybrid post-quantum sidecar proxy is designed for rapid deployment into existing defense and financial 
               infrastructure. No source code changes required for legacy applications.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
@@ -200,7 +200,7 @@ export default function CronosPage() {
       </section>
 
       <div className="py-12 text-center text-[10px] font-mono text-muted-foreground/30 uppercase tracking-[0.8em]">
-        End Profile // CRONOS v4.2
+        End Profile // Project Ouroboros v4.2
       </div>
     </div>
   );

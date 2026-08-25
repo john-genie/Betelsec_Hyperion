@@ -1,6 +1,6 @@
 'use server';
 /**
- * @fileOverview AI flow for the CRONOS Research Specialist.
+ * @fileOverview AI flow for the Project Ouroboros Research Specialist.
  * DISABLED: Genkit/Gemini AI temporarily disabled for Azure deployment.
  */
 
@@ -24,6 +24,6 @@ export type ThreatChatOutput = z.infer<typeof ThreatChatOutputSchema>;
 
 export async function threatChat(input: ThreatChatInput): Promise<ThreatChatOutput> {
   return {
-    response: `CRONOS AI Research Specialist is currently undergoing maintenance. Your query about "${input.threatTitle}" has been logged. Please check back shortly.`
+    response: `Project Ouroboros AI Research Specialist is currently undergoing maintenance. Your query about "${input.threatTitle}" has been logged. Please check back shortly.`
   };
 }

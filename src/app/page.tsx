@@ -27,16 +27,18 @@ import {
   X,
   Layers,
   Search,
+  ScanSearch,
+  PowerOff,
+  Verified,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { StrategicPillarCard } from '@/components/strategic-pillar-card';
 import { InteractiveCard } from '@/components/interactive-card';
 import { PrismAnimation } from '@/components/prism-animation';
 import QDayCountdown from '@/components/qday-countdown';
-import { InitiateButton } from '@/components/initiate-button';
+import { TerminalView } from '@/components/terminal-view';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ThreatChat } from '@/components/threat-chat';
 
@@ -81,22 +83,22 @@ const industries = [
 
 const pillars = [
   {
-    icon: Eye,
-    title: 'Anticipate',
+    icon: ScanSearch,
+    title: 'Crypto Discovery',
     description:
-      'Proactive intelligence to identify and map emerging threats before they materialize. We provide clarity.',
+      'Total visibility into your cryptographic posture. Discover and map every vulnerable algorithm and legacy certificate before adversaries do.',
   },
   {
-    icon: Crosshair,
-    title: 'Neutralize',
+    icon: PowerOff,
+    title: 'Zero App Changes',
     description:
-      'Active defense strategies and countermeasures to disrupt adversarial campaigns in real-time.',
+      'Seamlessly upgrade to post-quantum security via an architecturally isolated proxy model. No code rewrites or application downtime required.',
   },
   {
-    icon: Shield,
-    title: 'Fortify',
+    icon: Verified,
+    title: 'Formally Verified',
     description:
-      'Building long-term resilience through quantum-resistant architecture and continuous security posture enhancement.',
+      'Mathematical certainty. Eliminating all 25,000+ known vulnerabilities (CVEs) worldwide, including advanced quantum attacks.',
   },
 ];
 
@@ -159,18 +161,13 @@ const threats = [
       - Economic Destabilization: Market-moving financial data and corporate secrets harvested years ago can be used to manipulate economies.
       - Operational Neutralization: Command protocols rely on encryption that will be nullified, making defense systems transparent.
       
-      For any major entity, the erosion of these secrets means losing the ability to protect its assets, its economy, and its territory. Sovereignty depends on the ability to keep secrets. If those secrets are harvested today and decrypted tomorrow, the strategic advantage is permanently nullified via CRONOS Hybrid Handshakes.
+      For any major entity, the erosion of these secrets means losing the ability to protect its assets, its economy, and its territory. Sovereignty depends on the ability to keep secrets. If those secrets are harvested today and decrypted tomorrow, the strategic advantage is permanently nullified via Project Ouroboros Hybrid Handshakes.
     `
   }
 ];
 
 export default function Home() {
-  const [isInitiated, setIsInitiated] = useState(false);
-  const [activeThreat, setActiveThreat] = useState<number | null>(null);
-
-  const handleInitiate = () => {
-    setIsInitiated(true);
-  };
+  const [activeThreat, setActiveThreat] = useState<number>(0);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -197,82 +194,8 @@ export default function Home() {
   };
 
   return (
-    <div className={cn("relative bg-background min-h-screen font-sans", !isInitiated && "h-screen overflow-hidden")}>
+    <div className="relative bg-background min-h-screen font-sans">
       <AnimatePresence mode="wait">
-        {!isInitiated && (
-          <motion.section
-            key="hero"
-            id="hero"
-            exit={{ 
-              opacity: 0, 
-              scale: 1.2, 
-              filter: 'brightness(0) blur(20px)',
-              transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] } 
-            }}
-            className="hero-container relative flex h-screen flex-col items-center justify-center overflow-hidden bg-background text-center z-50"
-          >
-            <div className="absolute inset-0 z-0 hero-grid-background" />
-
-            <div className="container relative z-10 flex flex-col items-center p-4">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8 }}
-                className="mb-8"
-              >
-                <Image
-                  src="/logo.png"
-                  alt="BetelSec Logo"
-                  width={100}
-                  height={100}
-                  className="object-contain"
-                  priority
-                />
-              </motion.div>
-              
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                className="mb-8 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-primary/80 backdrop-blur-sm"
-              >
-                Defense Infrastructure
-              </motion.div>
-              
-              <motion.h1
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.2 }}
-                className="max-w-5xl text-5xl font-black tracking-tighter md:text-7xl lg:text-[7rem] leading-[0.85] uppercase"
-              >
-                <span className="block font-thin tracking-widest text-xl md:text-3xl lg:text-4xl mb-4 lowercase italic opacity-80">Rethinking</span>
-                Tomorrow's <br /> 
-                <span className="text-transparent [-webkit-text-stroke:2px_hsl(var(--primary)/0.8)]">Security</span> <br/>
-                <span className="block text-4xl font-black tracking-widest mt-4">Today.</span>
-              </motion.h1>
-              
-              <motion.p
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.4 }}
-                className="mt-6 sm:mt-8 max-w-3xl text-[10px] sm:text-xs text-primary/70 md:text-sm tracking-[0.2em] sm:tracking-[0.4em] font-mono uppercase text-glow"
-              >
-                Post-Quantum Resilience
-              </motion.p>
-              
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-                className="mt-12 sm:mt-16"
-              >
-                <InitiateButton onClick={handleInitiate} />
-              </motion.div>
-            </div>
-          </motion.section>
-        )}
-
-        {isInitiated && (
           <motion.div
             key="briefing"
             initial="hidden"
@@ -280,123 +203,64 @@ export default function Home() {
             variants={containerVariants}
             className="relative z-10"
           >
+            <motion.section
+              variants={itemVariants}
+              className="pt-32 pb-24 sm:pt-40 sm:pb-32 flex flex-col items-center text-center px-4"
+            >
+              <h1 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1]">
+                The security of tomorrow <br /> rethought for today
+              </h1>
+            </motion.section>
+
             <motion.section 
               variants={itemVariants} 
-              className="bg-background py-16 sm:py-32 relative z-20 overflow-hidden min-h-[500px] sm:min-h-[700px]"
+              className="bg-background pb-16 sm:pb-32 relative z-20 overflow-hidden min-h-[500px] sm:min-h-[700px] mt-12 sm:mt-24"
             >
               <div className="container relative min-h-[400px] sm:min-h-[600px] flex flex-col justify-center">
-                  <AnimatePresence mode="wait">
-                    {activeThreat === null ? (
-                      <motion.div
-                        key="grid"
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 1.1, filter: 'blur(10px)' }}
-                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-20">
-                          <motion.div
-                            initial={{ opacity: 0, scale: 0.5 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            className="inline-flex items-center gap-2 mb-4 sm:mb-6 px-3 py-1 rounded-full bg-destructive/10 border border-destructive/20 text-[9px] sm:text-[10px] font-mono font-bold text-destructive uppercase tracking-widest"
+                  <div className="mb-12 text-center md:text-left">
+                    <h2 className="text-3xl font-bold tracking-tighter mb-4 sm:text-5xl">
+                      The Post-Quantum <span className="text-destructive">Threat Matrix</span>
+                    </h2>
+                    <p className="text-sm sm:text-lg text-muted-foreground leading-relaxed font-light max-w-2xl">
+                      The transition to quantum-safe architecture is a mandatory response to these emerging vectors.
+                    </p>
+                  </div>
+
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-16 items-stretch"
+                  >
+                    <div className="lg:col-span-4 flex flex-col gap-4">
+                        {threats.map((threat, i) => (
+                          <div 
+                            key={i} 
+                            onClick={() => setActiveThreat(i)}
+                            className="cursor-pointer"
                           >
-                            <AlertTriangle className="h-3 w-3" /> Systemic Risk Advisory
-                          </motion.div>
-                          <h2 className="text-3xl font-bold tracking-tighter mb-4 sm:mb-6 sm:text-5xl">Threat Analysis</h2>
-                          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed px-4 font-light">
-                            The transition to quantum-safe architecture is a mandatory response to these emerging vectors.
-                          </p>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 px-4 sm:px-0">
-                          {threats.map((threat, i) => (
-                            <div 
-                              key={i} 
-                              onClick={() => setActiveThreat(i)}
-                              className="cursor-pointer h-full"
-                            >
-                              <InteractiveCard>
-                                <div className="h-full p-6 sm:p-8 rounded-xl border border-destructive/10 bg-destructive/5 hover:bg-destructive/15 transition-all group active:scale-95">
-                                  <threat.icon className="h-8 w-8 sm:h-10 sm:w-10 mb-4 sm:mb-6 transition-transform group-hover:scale-110 text-destructive" />
-                                  <div className="text-[9px] sm:text-[10px] font-mono font-bold text-destructive/60 uppercase tracking-widest mb-2">{threat.label}</div>
-                                  <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">{threat.title}</h3>
-                                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-light">{threat.description}</p>
-                                  <div className="mt-4 sm:mt-6 flex items-center text-[9px] sm:text-[10px] font-mono font-bold text-primary/50 uppercase tracking-widest group-hover:text-primary transition-colors">
-                                    Analyze Risk <ArrowRight className="ml-2 h-3 w-3" />
-                                  </div>
-                                </div>
-                              </InteractiveCard>
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="detail"
-                        initial={{ opacity: 0, y: 100, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -100, scale: 1.05 }}
-                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                        className="relative z-30 p-6 sm:p-12 rounded-2xl border border-primary/10 bg-secondary/80 backdrop-blur-3xl shadow-2xl overflow-hidden"
-                      >
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          onClick={() => setActiveThreat(null)}
-                          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-primary/60 hover:text-primary hover:bg-primary/10 z-50"
-                        >
-                          <X className="mr-1 sm:mr-2 h-4 w-4" /> <span className="text-[10px] sm:text-sm uppercase font-mono tracking-widest">Close</span>
-                        </Button>
-
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-16 items-start">
-                          <div className="lg:col-span-12 space-y-12">
-                            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-primary/10 pb-8">
-                              <div className="space-y-4">
-                                <div className="flex items-center gap-3">
-                                  {(() => {
-                                    const Icon = threats[activeThreat].icon;
-                                    return <Icon className="h-8 w-8 text-destructive" />;
-                                  })()}
-                                </div>
-                                <h2 className="text-3xl sm:text-6xl font-bold tracking-tighter">{threats[activeThreat].title}</h2>
+                            <InteractiveCard>
+                              <div className={cn("p-6 rounded-xl border transition-all group active:scale-95", activeThreat === i ? "border-destructive/30 bg-destructive/15" : "border-destructive/10 bg-destructive/5 hover:bg-destructive/15")}>
+                                <threat.icon className="h-8 w-8 mb-4 transition-transform group-hover:scale-110 text-destructive" />
+                                <div className="text-[9px] font-mono font-bold text-destructive/60 uppercase tracking-widest mb-2">{threat.label}</div>
+                                <h3 className="text-lg font-bold mb-2">{threat.title}</h3>
+                                <p className="text-xs text-muted-foreground leading-relaxed font-light">{threat.description}</p>
                               </div>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 xl:grid-cols-2 gap-12 sm:gap-20">
-                              <div className="space-y-8">
-                                <h3 className="text-xs font-mono font-bold text-primary/40 uppercase tracking-[0.5em] flex items-center gap-2">
-                                  <Search className="h-3 w-3" /> Briefing
-                                </h3>
-                                <div className="text-sm sm:text-base text-muted-foreground leading-relaxed font-light space-y-6">
-                                  {threats[activeThreat].detailedInfo.split('\n').map((line, idx) => (
-                                    <p key={idx} className={cn(line.includes(':') && !line.startsWith('-') ? "text-foreground font-bold text-lg sm:text-xl mt-8" : "")}>
-                                      {line}
-                                    </p>
-                                  ))}
-                                </div>
-                              </div>
-
-                              <div className="space-y-8">
-                                <h3 className="text-xs font-mono font-bold text-primary/40 uppercase tracking-[0.5em] flex items-center gap-2">
-                                  <Zap className="h-3 w-3" /> Research Assistant
-                                </h3>
-                                <ThreatChat threatTitle={threats[activeThreat].title} />
-                                <div className="p-4 rounded-lg bg-primary/5 border border-primary/10">
-                                   <div className="flex items-center gap-3 mb-2">
-                                     <ShieldCheck className="h-4 w-4 text-primary" />
-                                     <span className="text-[10px] font-mono font-bold uppercase tracking-widest">Strategy</span>
-                                   </div>
-                                   <p className="text-[11px] text-muted-foreground leading-relaxed">
-                                     Deploy **CRONOS** to neutralize this vector via Hybrid Handshakes (X25519 + ML-KEM).
-                                   </p>
-                                </div>
-                              </div>
-                            </div>
+                            </InteractiveCard>
                           </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                        ))}
+                      </div>
+
+                    <div className="lg:col-span-8 relative min-h-[600px] lg:min-h-0">
+                      <AnimatePresence mode="wait">
+                        <TerminalView 
+                          key={activeThreat}
+                          threatTitle={threats[activeThreat].title}
+                          threatInfo={threats[activeThreat].detailedInfo}
+                        />
+                      </AnimatePresence>
+                    </div>
+                  </motion.div>
               </div>
             </motion.section>
 
@@ -415,7 +279,7 @@ export default function Home() {
                       <h3 className="text-primary font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-4">Defense</h3>
                       <h2 className="text-3xl sm:text-4xl font-bold tracking-tighter mb-4 sm:mb-6">Proven Data Integrity</h2>
                       <p className="text-base sm:text-lg text-muted-foreground mb-6 sm:mb-8 leading-relaxed font-light">
-                          <strong>CRONOS</strong> is the first formally-verified post-quantum cryptographic middleware. Secure legacy infrastructure through an architecturally isolated Vault/Worker model.
+                          <strong>Project Ouroboros</strong> is the first formally-verified post-quantum cryptographic middleware. Secure legacy infrastructure through an architecturally isolated Vault/Worker model.
                       </p>
                       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8 sm:mb-10 text-left">
                           <li className="flex items-center gap-3 text-xs font-mono">
@@ -441,7 +305,7 @@ export default function Home() {
                           transition={{ type: 'spring', stiffness: 400, damping: 10 }}
                         >
                           <Button asChild size="lg" variant="outline" className="group border-primary/20 bg-primary/5 hover:border-primary/50 hover:bg-primary/10 transition-all duration-500 shadow-[0_0_15px_hsl(var(--primary)/0.05)] text-[10px] sm:text-xs px-6 py-6 h-auto">
-                            <Link href="/products/psa-engine" className="flex items-center gap-3 font-mono uppercase tracking-widest">
+                            <Link href="/products/project-ouroboros" className="flex items-center gap-3 font-mono uppercase tracking-widest">
                               <Layers className="h-4 w-4" />
                               Learn More
                               <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-2" />
@@ -477,25 +341,23 @@ export default function Home() {
             <motion.section
               id="framework"
               variants={itemVariants}
-              className="items-center bg-secondary py-16 sm:py-32"
+              className="relative items-center bg-background py-16 sm:py-32 overflow-hidden"
             >
-              <div className="container mx-auto px-6 sm:px-4">
-                <div className="mx-auto mb-12 sm:mb-20 max-w-3xl text-center section-header">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    className="inline-block px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-[9px] sm:text-[10px] font-mono font-bold text-primary/70 uppercase tracking-widest mb-4 sm:mb-6"
-                  >
-                    Methodology
-                  </motion.div>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tighter md:text-4xl">
-                    Security Framework
+              <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10 bg-center" />
+              <div className="container relative mx-auto px-6 sm:px-4 z-10">
+                <div className="mx-auto mb-16 sm:mb-24 max-w-4xl text-center section-header">
+                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tighter md:text-5xl leading-tight">
+                    The Blueprint for <br className="hidden sm:block" />
+                    <span className="text-primary font-mono tracking-[0.1em] text-2xl sm:text-4xl mt-2 inline-block shadow-[0_0_30px_hsl(var(--primary)/0.2)] bg-primary/5 border border-primary/20 px-6 py-3 rounded-lg">
+                      CRYPTOGRAPHIC INFALLIBILITY
+                    </span>
                   </h2>
-                  <p className="mt-4 text-sm sm:text-lg text-muted-foreground font-light">
-                    Our comprehensive approach to securing interests in the post-quantum landscape.
+                  <p className="mt-8 text-base sm:text-lg text-muted-foreground font-light leading-relaxed">
+                    Designed from the ground up for post-quantum defense. A proven methodology bridging legacy systems and cryptographically relevant quantum threats.
                   </p>
                 </div>
-                <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-6 sm:gap-10 md:grid-cols-3 relative">
+                  <div className="absolute inset-0 top-1/2 left-0 right-0 h-[1px] bg-primary/10 -z-10 hidden md:block" />
                   {pillars.map((pillar, idx) => (
                     <motion.div 
                       key={pillar.title} 
@@ -505,7 +367,7 @@ export default function Home() {
                       viewport={{ once: true }}
                       className="h-full"
                     >
-                      <StrategicPillarCard pillar={pillar} />
+                      <StrategicPillarCard pillar={pillar} index={idx} />
                     </motion.div>
                   ))}
                 </div>
@@ -588,7 +450,6 @@ export default function Home() {
               </div>
             </motion.section>
           </motion.div>
-        )}
       </AnimatePresence>
     </div>
   );

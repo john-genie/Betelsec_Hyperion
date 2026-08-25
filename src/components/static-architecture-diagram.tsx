@@ -172,7 +172,7 @@ export function StaticArchitectureDiagram() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 w-full max-w-5xl items-center">
              <div className="lg:col-span-5">
-                <Box title="CRONOS VAULT" icon={Vault} isProduct className="border-primary/60" status="ISOLATED CORE">
+                <Box title="Project Ouroboros VAULT" icon={Vault} isProduct className="border-primary/60" status="ISOLATED CORE">
                   <p className="font-bold text-primary/90 uppercase text-[10px] tracking-widest mb-2">Master Key Isolation</p>
                   <p>• Zero direct network access</p>
                   <p>• Steel Memory Separation Logic</p>
@@ -186,7 +186,7 @@ export function StaticArchitectureDiagram() {
              </div>
 
              <div className="lg:col-span-5">
-                <Box title="CRONOS WORKER" icon={Server} className="border-border/40" status="APP PROXY">
+                <Box title="Project Ouroboros WORKER" icon={Server} className="border-border/40" status="APP PROXY">
                   <p className="font-bold text-muted-foreground uppercase text-[10px] tracking-widest mb-2">Network Agent</p>
                   <p>• Transparent legacy application proxy</p>
                   <p>• Automatic Hybrid PQC upgrade</p>
@@ -221,7 +221,7 @@ export function StaticArchitectureDiagram() {
               </div>
               <Connector vertical={false} className="w-12" />
               <div className="flex items-center gap-2 text-[10px] font-mono text-primary uppercase tracking-widest">
-                <Lock className="h-4 w-4" /> CRONOS
+                <Lock className="h-4 w-4" /> Project Ouroboros
               </div>
               <Connector vertical={false} className="w-12" />
               <div className="flex items-center gap-2 text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
@@ -229,7 +229,7 @@ export function StaticArchitectureDiagram() {
               </div>
            </div>
            <p className="text-[11px] text-muted-foreground italic font-light">
-             The PSA Engine provides transparent Hybrid PQC upgrades for legacy defense infrastructure with zero source code changes.
+             The Formally verified Hybrid post-quantum sidecar proxy provides transparent Hybrid PQC upgrades for legacy defense infrastructure with zero source code changes.
            </p>
         </div>
       </div>

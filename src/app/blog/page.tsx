@@ -173,7 +173,7 @@ const blogPosts = [
     slug: 'project-q-guardian-origins',
     title: 'Project Q-Guardian Origins',
     category: 'BETELSEC INTEL',
-    excerpt: "A look at the early research that led to the development of the PSA Engine and the BetelSec defense philosophy.",
+    excerpt: "A look at the early research that led to the development of the Formally verified Hybrid post-quantum sidecar proxy and the BetelSec defense philosophy.",
   },
   {
     slug: 'zero-trust-quantum-era',

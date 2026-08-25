@@ -23,7 +23,7 @@ export function Footer() {
             <div>
                 <h4 className="font-medium">Solutions</h4>
                 <ul className="mt-4 space-y-2 text-muted-foreground">
-                    <li><Link href="/products/psa-engine" className="hover:text-foreground">CRONOS Middleware</Link></li>
+                    <li><Link href="/products/project-ouroboros" className="hover:text-foreground">Project Ouroboros</Link></li>
                 </ul>
             </div>
              <div>

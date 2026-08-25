@@ -1,12 +1,11 @@
-import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { ClientLayout } from '@/components/client-layout';
+import { ClientLayoutWrapper } from '@/components/layout/client-layout-wrapper';
 
-export const metadata: Metadata = {
-  title: 'BetelSec | PSA Engine',
-  description: 'High-fidelity cybersecurity platform pioneering formally-verified, quantum-safe security for critical infrastructure through the CRONOS PSA Engine.',
+export const metadata = {
+  title: 'Project Ouroboros | Post-Quantum Security',
+  description: 'The Blueprint for Cryptographic Infallibility.',
 };
 
 export default function RootLayout({
@@ -15,9 +14,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={cn('antialiased font-sans')}>
-        <ClientLayout>{children}</ClientLayout>
+    <html lang="en" suppressHydrationWarning className="dark">
+      <body
+        className={cn(
+          'min-h-screen bg-background font-sans antialiased selection:bg-primary/20 text-foreground overflow-x-hidden',
+          "custom-cursor-disabled"
+        )}
+      >
+        <ClientLayoutWrapper>
+          {children}
+        </ClientLayoutWrapper>
         <Toaster />
       </body>
     </html>

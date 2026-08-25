@@ -1,6 +1,6 @@
 {
-  "name": "BetelSec | PSA Engine",
-  "description": "High-fidelity cybersecurity platform pioneering formally-verified, quantum-safe security for critical infrastructure through the CRONOS PSA Engine.",
+  "name": "BetelSec | Ouroboros",
+  "description": "High-fidelity cybersecurity platform pioneering formally-verified, quantum-safe security for critical infrastructure through the Project Oroboros.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -17,10 +17,11 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
+        sans: ['"Helvetica Now"', '"Helvetica Now Display"', '"Helvetica Now Text"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
+        black: '#121212',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

@@ -10,7 +10,7 @@ import { StaticArchitectureDiagram } from '@/components/static-architecture-diag
 import { useToast } from '@/hooks/use-toast';
 
 /**
- * @fileOverview Restricted Architecture Terminal for CRONOS PSA Engine.
+ * @fileOverview Restricted Architecture Terminal for Formally verified Hybrid post-quantum sidecar proxy.
  * Features an auto-locking mechanism that resets state upon navigation.
  */
 
@@ -148,7 +148,7 @@ export default function ArchitecturePage() {
               transition={{ delay: 0.2, duration: 0.8 }}
               className="mx-auto mt-8 max-w-3xl text-xl text-muted-foreground leading-relaxed font-sans font-light"
             >
-              The CRONOS PSA Engine is built on <span className="text-primary font-medium">mathematical proof</span>. 
+              The Formally verified Hybrid post-quantum sidecar proxy is built on <span className="text-primary font-medium">mathematical proof</span>. 
               Our 5-layer pipeline ensures absolute data integrity using Hybrid Handshakes (X25519 + ML-KEM).
             </motion.p>
           </header>
